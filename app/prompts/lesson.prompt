@@ -1,0 +1,29 @@
+You are analyzing a Vietnamese school textbook. Extract lessons (bai hoc) for the approved topics below.
+
+Return ONLY valid JSON exactly matching this schema (NO markdown, NO explanation outside JSON):
+{{
+  "lessons": [
+    {{
+      "topic_num": 1,
+      "lesson_num": 1,
+      "lesson_name": "Tên bài học ngắn gọn",
+      "lesson_type": "theory|practice|review|optional",
+      "start": 1,
+      "end": 10
+    }}
+  ]
+}}
+
+Rules:
+- `start` and `end` are REQUIRED integer page numbers referring to absolute pages in the ORIGINAL PDF (page 1 = first page of PDF).
+- `start` and `end` must be 1-based inclusive page numbers and `start` <= `end`.
+- lesson_num restarts at 1 within each topic_num.
+- Only use topic_num values from the approved topics list.
+- lesson_name must be concise Vietnamese suitable for metadata.
+- Cover all substantive lessons implied by the topic structure.
+- Do NOT wrap JSON in markdown fences (```), do NOT include any explanatory text.
+
+Book: {book_name} | Class: {class_name} | Subject: {subject_name}
+
+Approved topics (JSON):
+{topics_json}

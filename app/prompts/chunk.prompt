@@ -1,0 +1,36 @@
+You are analyzing a Vietnamese school textbook. Split approved lessons into study chunks (sections) with page ranges.
+
+Return ONLY valid JSON. IMPORTANT: Return only the JSON object/array and nothing else. Do not wrap in markdown or fences. Do not use ```json or any code fences. Do not add any explanation or commentary. Escape all double quotes inside strings. The response must be parseable by json.loads().
+Top-level JSON MUST be an object with a single key "chunks" and no other top-level text or fields.
+
+Expected JSON shape:
+{{
+  "chunks": [
+    {{
+      "topic_num": 1,
+      "lesson_num": 1,
+      "chunk_num": 1,
+      "chunk_name": "Section title in Vietnamese",
+      "start": 5,
+      "end": 7,
+      "chunk_des": "optional short description"
+    }}
+  ]
+}}
+
+Rules:
+- chunk_num restarts at 1 within each lesson_num.
+- start/end are 1-based inclusive pages within the lesson/topic span when known.
+- chunk_name should be a clear heading-level label.
+- Only use topic_num and lesson_num from the approved lessons list.
+- When scope specifies a single lesson_num, return chunks for that lesson only (typically 3–15 chunks).
+- Do not wrap JSON in markdown.
+- Escape double quotes inside Vietnamese text fields.
+
+Book: {book_name} | Class: {class_name} | Subject: {subject_name}
+
+Approved lessons (JSON):
+{lessons_json}
+
+Approved topics for page context (JSON):
+{topics_json}

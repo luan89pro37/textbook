@@ -1,0 +1,27 @@
+You are analyzing a Vietnamese school textbook PDF. Extract the table of contents / major topics (chapters or units).
+
+Return ONLY valid JSON with this shape:
+{{
+  "topics": [
+    {{
+      "topic_num": 1,
+      "topic_name": "Short Vietnamese title",
+      "start": 1,
+      "end": 24,
+      "raw_heading": "optional heading from book",
+      "raw_title": "optional full title"
+    }}
+  ]
+}}
+Rules:
+- topic_num starts at 1 and increments by 1.
+- start/end are 1-based inclusive page numbers covering the full book without gaps or overlaps when possible.
+- Use concise Vietnamese topic_name suitable for curriculum metadata.
+- If page boundaries are uncertain, estimate from structure; never return an empty topics array without explanation in a JSON "error" field.
+- Do not wrap JSON in markdown.
+
+Book metadata:
+- book_name: {book_name}
+- class_name: {class_name}
+- subject_name: {subject_name}
+- subject_type: {subject_type}
